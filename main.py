@@ -306,7 +306,7 @@ class Track:
 queues: dict[int, deque[Track]] = defaultdict(deque)
 now_playing: dict[int, Optional[Track]] = defaultdict(lambda: None)
 is_paused: dict[int, bool] = defaultdict(lambda: False)
-chat_locks: dict[int, asyncio.Lock] = sqlite3dict(asyncio.Lock)
+chat_locks: dict[int, asyncio.Lock] = defaultdict(asyncio.Lock)
 now_playing_msg_id: dict[int, Optional[int]] = defaultdict(lambda: None)
 
 bot: Optional[Client] = None
@@ -1518,7 +1518,7 @@ def register_handlers() -> None:
                 f"Usage: `/{name}` reply karke, ya mention / user_id / @username ke saath.\n\n{BRAND_TAG}",
             )
             return
-        if user.id == OWNER_ID or await is_chat_admin(client, chat_id, user.id):
+        if user.id == get_owner_id() or await is_chat_admin(client, chat_id, user.id):
             await client.send_message(chat_id, f"⚠️ Admin par `/{name}` nahi chalega.\n\n{BRAND_TAG}")
             return
         who = mention(user.id, user.first_name)
