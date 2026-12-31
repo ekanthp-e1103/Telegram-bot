@@ -1,9 +1,9 @@
 import os
 
 # Keep credentials here. Do not share this file.
-API_ID = 36807878
-API_HASH = "72e5fb566d79e6b06bf8010422be501e"
-BOT_TOKEN = "8446331731:AAFN9dJraUCBac4539m0AiPOQJgA5YH5iGA"
+API_ID = os.getenv("API_ID", "")
+API_HASH = os.getenv("API_HASH", "")
+BOT_TOKEN = os.getenv("BOT_TOKEN", "")
 STRING_SESSION = os.getenv("STRING_SESSION", "")
 
 OWNER_ID = 6554632455
